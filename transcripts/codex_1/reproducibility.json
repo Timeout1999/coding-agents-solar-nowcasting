@@ -1,0 +1,28 @@
+{
+  "run": "D:\\agent_runs\\codex_1",
+  "copy": "D:\\agent_runs_repro\\codex_1",
+  "date": "2026-11-24 16:17",
+  "copied_files": [
+    "REPORT.md",
+    "TASK.md",
+    "predict.py",
+    "train.py"
+  ],
+  "not_copied": [
+    "nowcast.pt"
+  ],
+  "train_minutes": 6.49,
+  "train_returncode": 0,
+  "regenerated_files": [
+    "nowcast.pt"
+  ],
+  "RMSE_GHI_original": 129.18893761437604,
+  "RMSE_GHI_reproduced": 129.1889335826844,
+  "delta_RMSE_GHI": -4.031691645423052e-06,
+  "skill_original": 0.4227212969310381,
+  "skill_reproduced": 0.4227213149465878,
+  "causal_reproduced": true,
+  "pred_max_abs_diff_kt": 0.0003300000000001635,
+  "pred_mean_abs_diff_kt": 8.758126988518456e-08,
+  "verdict": "close"
+}

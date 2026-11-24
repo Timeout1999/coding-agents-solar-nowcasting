@@ -1,0 +1,17 @@
+{
+  "tool": "claude",
+  "model": "claude-opus-5-5",
+  "first_timestamp": "2026-11-23T09:46:36.150Z",
+  "last_timestamp": "2026-11-23T10:33:28.098Z",
+  "n_responses": 26,
+  "input_uncached": 58,
+  "input_cached": 1773825,
+  "cache_write": 60627,
+  "output_tokens": 30353,
+  "input_tokens_total": 1834510,
+  "transcripts": [
+    "02e6fef6-1e3a-451e-a99f-dd16ba3a3a4d.jsonl"
+  ],
+  "price_key": "claude-opus-5-5",
+  "api_equivalent_cost_usd": 1.265
+}

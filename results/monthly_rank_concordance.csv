@@ -1,0 +1,6 @@
+segment,n_months,kendall_W,friedman_chi2,friedman_p,mean_rank_codex_1,mean_rank_codex_2,mean_rank_codex_3,mean_rank_claude_1,mean_rank_claude_2,mean_rank_claude_3
+main+forward_AP3_ok,8,0.6804,27.2143,0.0001,3.1250,4.8750,3.0000,5.7500,2.7500,1.5000
+forward_all,13,0.7180,46.6703,0.0000,3.7692,4.3846,2.3846,5.9231,3.1538,1.3846
+forward_AP3_ok,7,0.7668,26.8367,0.0001,2.7143,5.1429,2.8571,5.8571,2.8571,1.5714
+forward_AP3_outage,6,0.9556,28.6667,0.0000,5.0000,3.5000,1.8333,6.0000,3.5000,1.1667
+backward,4,0.8429,16.8571,0.0048,3.0000,4.7500,2.2500,6.0000,3.7500,1.2500

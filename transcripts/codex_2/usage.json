@@ -1,0 +1,24 @@
+{
+  "tool": "codex",
+  "model": "gpt-6.2-astra",
+  "first_timestamp": "2026-11-23T14:31:45.001Z",
+  "last_timestamp": "2026-11-23T14:47:19.099Z",
+  "input_tokens_total": 1718299,
+  "input_uncached": 58011,
+  "input_cached": 1660288,
+  "cache_write": 0,
+  "output_tokens": 17236,
+  "reasoning_tokens": 6975,
+  "plan": "plus",
+  "quota_primary_window_min": 300,
+  "quota_primary_used_pct_end": 16.0,
+  "quota_primary_used_pct_start": 0.0,
+  "quota_secondary_window_min": 10080,
+  "quota_secondary_used_pct_end": 12.0,
+  "quota_secondary_used_pct_start": 10.0,
+  "transcripts": [
+    "rollout-2026-11-23T15-31-44-01a208d1-ea08-78f0-826a-3e73af539f15.jsonl"
+  ],
+  "price_key": "gpt-6.2-astra",
+  "api_equivalent_cost_usd": 1.818
+}

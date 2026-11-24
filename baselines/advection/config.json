@@ -1,0 +1,7 @@
+{
+ "W": 180,
+ "sigma": 300.0,
+ "selected_on": "2010-08-22..2010-08-31",
+ "validation_RMSE_GHI": 181.47913875329587,
+ "smart_persistence_RMSE_GHI": 237.1947504145058
+}

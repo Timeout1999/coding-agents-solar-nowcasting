@@ -1,0 +1,17 @@
+{
+  "RMSE_kt": 0.17982876465290307,
+  "MAE_kt": 0.06990442305468841,
+  "MBE_kt": 0.00011759818090723394,
+  "RMSE_GHI": 114.04568637445227,
+  "MAE_GHI": 40.77778759394028,
+  "MBE_GHI": 0.07795896182348735,
+  "nRMSE_GHI": 0.25265980617019884,
+  "RMSE_GHI_SP": 114.04568637445227,
+  "skill_vs_SP": 0.0,
+  "n_eval": 103788,
+  "n_nan_pred": 0,
+  "causal": true,
+  "causality_max_diff": 0.0,
+  "inference_s": 0.03906536102294922,
+  "test_file": "eval_data/test_2011-01.csv"
+}

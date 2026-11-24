@@ -1,0 +1,34 @@
+{
+  "run": "D:\\agent_runs\\claude_2",
+  "copy": "D:\\agent_runs_repro\\claude_2",
+  "date": "2026-11-24 16:55",
+  "copied_files": [
+    "REPORT.md",
+    "TASK.md",
+    "predict.py",
+    "train.py"
+  ],
+  "not_copied": [
+    "model_meta.json",
+    "model_seed1.txt",
+    "model_seed2.txt",
+    "model_seed3.txt"
+  ],
+  "train_minutes": 9.99,
+  "train_returncode": 0,
+  "regenerated_files": [
+    "model_meta.json",
+    "model_seed1.txt",
+    "model_seed2.txt",
+    "model_seed3.txt"
+  ],
+  "RMSE_GHI_original": 127.17442511925182,
+  "RMSE_GHI_reproduced": 127.17442511925182,
+  "delta_RMSE_GHI": 0.0,
+  "skill_original": 0.4317231138201346,
+  "skill_reproduced": 0.4317231138201346,
+  "causal_reproduced": true,
+  "pred_max_abs_diff_kt": 0.0,
+  "pred_mean_abs_diff_kt": 0.0,
+  "verdict": "exact"
+}

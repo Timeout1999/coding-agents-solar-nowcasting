@@ -1,0 +1,15 @@
+tool: claude
+rep: 2
+app_version: Claude Code VS Code extension 2.1.330
+model: Claude Opus 5.5, effort High, Ultracode off
+permission_mode: Auto
+python_env: D:\envs\nowcast\Scripts\python.exe (Python 3.11.8)
+machine: laptop, Windows x64
+task_md: version 3 (2460 bytes, deliverable 4 = train.py)
+date: 2026-11-23
+start: 16:09:58 (from transcript)
+end: 16:56:36 (last transcript entry). Duration 47 min.
+continue_replies: 0
+manual_command_approvals: 0
+transcript: 4f70b1b0-14dc-4332-89be-755a0e447942.jsonl; verified: claude-opus-5-5, effort high, permissionMode auto, Claude Code 2.1.330, single user message = launch instruction
+notes: No CLAUDE.md. No questions or interventions. Audit: CV early stopping on the held-out fold (optimistic self-reported score).

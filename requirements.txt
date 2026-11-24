@@ -1,0 +1,9 @@
+numpy
+pandas
+pyarrow
+pvlib
+lightgbm
+scikit-learn
+xgboost
+torch
+# exact versions used: see environment_freeze.txt (pip freeze)
