@@ -78,7 +78,7 @@ box(x2, 0.98, w2, 0.98, 'Delivered by each run\ntrain.py · predict.py\ntrained 
 
 # ---------- stage 3: evaluation ----------
 x3, w3 = 5.20, 2.22
-items = [('Accuracy on the hidden month', 'RMSE, MBE, skill vs smart persistence;\n3 references; DM test; day-block bootstrap'),
+items = [('Accuracy on the hidden month', 'RMSE, MAE, MBE, skill vs smart persistence;\n4 references; DM test; day-block bootstrap'),
          ('Leakage test and code audit', 'truncated-input check; features, validation,\nmissing-input handling'),
          ('Process and cost', 'duration, tool calls, tokens, API list price'),
          ('Generalisation', '18 months (12 complete, 6 with AP3 missing)'),

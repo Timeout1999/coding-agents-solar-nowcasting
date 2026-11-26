@@ -40,8 +40,13 @@ def fig_map():
     ax.annotate('', xy=(x['DH9'] + 30, y['DH9'] - 5), xytext=(x['AP3'] - 25, y['AP3'] - 5),
                 arrowprops=dict(arrowstyle='<->', color=INK2, lw=.8))
     ax.text(420, -45, '544 m', ha='center', fontsize=7.5, color=INK2)
-    ax.annotate('', xy=(820, 420), xytext=(1010, 500), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.4))
-    ax.text(1000, 530, 'trade wind (ENE)', ha='right', fontsize=7.5, color=INK)
+    # cloud-motion arrow: median direction on the test month estimated by the cloud-advection persistence
+    # (results/advection_diagnostics.json, src/advection_diagnostics.py), not a hand-set angle
+    d_from = json.load(open('results/advection_diagnostics.json'))['median_dir_from_deg']
+    to = np.radians(d_from + 180); L = 210; x0, y0 = 1010, 500
+    ax.annotate('', xy=(x0 + L * np.sin(to), y0 + L * np.cos(to)), xytext=(x0, y0),
+                arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.4))
+    ax.text(1000, 530, f'cloud motion, from {d_from:.0f}\N{DEGREE SIGN} (ENE)', ha='right', fontsize=7.5, color=INK)
     ax.set_xlabel('West  \u2190   distance from DH9 (m)   \u2192  East')
     ax.set_ylabel('South  \u2190   distance from DH9 (m)   \u2192  North')
     ax.annotate('', xy=(-75, -330), xytext=(-75, -470), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.4))

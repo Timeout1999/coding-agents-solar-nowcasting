@@ -31,7 +31,7 @@ MODULES = [
         ('Upwind values shifted by travel time', r'$k_s(t+h-\tau_s)$',
          {'codex_2': Y, 'codex_3': Y, 'claude_1': Y, 'claude_2': Y, 'claude_3': Y}),
         (r'Cross-wind Gaussian weighting (width $\sigma$)', r'$e^{-d_{\perp}^2/2\sigma^2}$',
-         {'codex_3': Y, 'claude_1': '150 m', 'claude_2': '150 m', 'claude_3': '150 m'}),
+         {'codex_3': '150–350 m', 'claude_1': '106 m', 'claude_2': '106 m', 'claude_3': '150, 350 m'}),
         (r'Gaussian kernel at upwind point (width $\sigma$)', r'$e^{-\|\mathbf{r}_s-\mathbf{u}_h\|^2/2\sigma^2}$',
          {'claude_2': '120 m'}),
         ('Spatio-temporal kriging', r'$\mathbf{w}^{\top}\mathbf{k}$', {'codex_1': Y, 'codex_3': Y}),
@@ -40,7 +40,7 @@ MODULES = [
     ]),
     ('3  Adaptive evaluation and fusion', [
         ('Trailing error of each candidate', r'$\overline{e_j^2}$',
-         {'codex_1': Y, 'codex_3': Y, 'claude_3': Y}),
+         {'codex_1': Y, 'codex_2': Y, 'codex_3': Y, 'claude_3': Y}),
         ('Soft weighting of lags or candidates', r'$\mathrm{softmax}$',
          {'codex_1': Y, 'codex_2': Y, 'codex_3': Y, 'claude_3': Y}),
     ]),
@@ -85,7 +85,7 @@ def cell(r, v, yy, text_color=None):
     else:
         ax.add_patch(FancyBboxPatch((xs[r] - 0.21, yy - 0.075), 0.42, 0.15, boxstyle='round,pad=0,rounding_size=0.04',
                                     fc=COL[r] if text_color is None else 'none', ec='none'))
-        ax.text(xs[r], yy, v, ha='center', va='center', fontsize=6.7,
+        ax.text(xs[r], yy, v, ha='center', va='center', fontsize=6.7 if len(v) <= 6 else 5.2,
                 color='white' if text_color is None else text_color)
 
 

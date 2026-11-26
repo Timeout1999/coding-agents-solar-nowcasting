@@ -1,4 +1,4 @@
-run,AP3_specific,multi_station_upwind,top_feature,top_share
-claude_1,0.3838,0.0351,d_AP3,0.1592
-claude_2,0.1736,0.3638,up60,0.3248
-claude_3,0.0452,0.7684,adv_best720,0.2491
+run,AP3_specific,advection_all,multi_station,multi_station_names,top_feature,top_share
+claude_1,0.3838,0.0351,0.0255,adv_comb adv_wsum advp_comb,d_AP3,0.1592
+claude_2,0.1736,0.3638,0.3638,adv_comb adv_wsum up30 up30_w up30_dmin up60 up60_w up60_dmin up90 up90_w up90_dmin,up60,0.3248
+claude_3,0.0452,0.7684,0.7684,adv_best90 adv_sp90 adv_dir90 adv_err90 adv_soft90 adv_best360 adv_sp360 adv_dir360 adv_err360 adv_soft360 adv_best720 adv_sp720 adv_dir720 adv_err720 adv_fix adv_h30 adv_h90 adv_wide,adv_best720,0.2491

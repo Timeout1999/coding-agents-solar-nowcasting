@@ -1,0 +1,21 @@
+{
+ "n_complete_months": 12,
+ "complete_all_four_refs_min_W": 2.23,
+ "at_W": "2010-12",
+ "complete_all_four_refs_min_pct": 3.04,
+ "at_pct": "2011-02",
+ "all18_both_lightgbm_min_W": 2.23,
+ "all18_both_lightgbm_min_W_at": "2010-12",
+ "all18_both_lightgbm_min_pct": 2.5,
+ "all18_both_lightgbm_min_pct_at": "2011-08",
+ "all18_advection_min_W": 7.51,
+ "all18_advection_min_W_at": "2011-06",
+ "all18_advection_min_pct": 4.73,
+ "all18_advection_min_pct_at": "2011-06",
+ "advection_beats_SP_months": 17,
+ "advection_loses_to_SP": [
+  "2011-02"
+ ],
+ "advection_skill_min": -0.029,
+ "advection_skill_max": 0.268
+}

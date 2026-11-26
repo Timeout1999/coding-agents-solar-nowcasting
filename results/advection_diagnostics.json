@@ -1,0 +1,39 @@
+{
+ "W_rows": 180,
+ "sigma_m": 300.0,
+ "n_scored": 115484,
+ "frac_vector": 0.9054,
+ "frac_advected": 0.7365,
+ "median_speed_ms": 6.15,
+ "median_dir_from_deg": 72.3,
+ "no_vector": {
+  "frac_of_scored": 0.0946,
+  "share_first_30min_of_day": 0.176,
+  "share_calm_not_first_30min": 0.427
+ },
+ "vector_but_not_advected": {
+  "frac_of_scored": 0.1689,
+  "speed_q25_50_75": [
+   5.2,
+   7.1,
+   13.6
+  ],
+  "dir_from_q25_50_75": [
+   21.1,
+   94.5,
+   289.3
+  ]
+ },
+ "advected": {
+  "speed_q25_50_75": [
+   4.1,
+   6.0,
+   7.7
+  ],
+  "dir_from_q25_50_75": [
+   51.2,
+   71.9,
+   98.3
+  ]
+ }
+}

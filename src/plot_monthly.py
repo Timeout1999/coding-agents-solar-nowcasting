@@ -39,7 +39,7 @@ ymax = a1.get_ylim()[1]
 a1.text(ALL.index('2010-07') + .5, ymax - .012, 'training', ha='center', va='top', color=INK2, fontsize=8)
 a1.text(ALL.index('2010-09') + .15, ymax - .012, 'main test', ha='left', va='top', color=INK2, fontsize=8)
 a1.text(ALL.index('2011-07') + .5, ymax - .012, 'AP3 sensor missing', ha='center', va='top', color=INK2, fontsize=8)
-a1.legend(ncol=4, frameon=False, fontsize=8, loc='lower center', bbox_to_anchor=(0.5, 1.06))
+leg1 = a1.legend(ncol=4, frameon=False, fontsize=8, loc='lower center', bbox_to_anchor=(0.5, 1.06))
 
 d = t.set_index('month').reindex(ALL)
 sig = d.dm_p_holm.fillna(d.dm_p) < 0.05
@@ -64,15 +64,17 @@ for i in x:
 a2.set_ylim(dev.min().min() - 1.5, dev.max().max() + 3.5)
 a2.set_ylabel('Run RMSE minus mean\nof six runs (W/m²)')
 from matplotlib.lines import Line2D
-H = [Line2D([], [], color=BLUE, lw=2, label='Codex mean (3 runs)'),
-     Line2D([], [], color=ORANGE, lw=2, label='Claude Code mean (3 runs)'),
-     Line2D([], [], ls='', marker='$*$', color=INK, ms=7, label='tool DM test, Holm p < 0.05')]
-H += [Line2D([], [], ls='', marker=mk, color=GRAY, mec='white', mew=.4, ms=5, label=f'run {k}')
-      for k, mk in ((1, 'o'), (2, 's'), (3, '^'))]
-a2.legend(handles=H, ncol=2, frameon=False, fontsize=7.5, loc='upper left', handlelength=1.6,
-          columnspacing=1.2, labelspacing=.3, borderaxespad=.2)
+def run_h(r):
+    c, mk, _ = STYLE[r]
+    return Line2D([], [], ls='', marker=mk, color=c, mec='white', mew=.4, ms=6, label=r)
+blank = Line2D([], [], ls='', label=' ')
+H = [run_h('codex_1'), run_h('claude_1'), run_h('codex_2'), run_h('claude_2'), run_h('codex_3'), run_h('claude_3'),
+     Line2D([], [], color=BLUE, lw=2, label='Codex mean'), Line2D([], [], color=ORANGE, lw=2, label='Claude Code mean'),
+     Line2D([], [], ls='', marker='$*$', color=INK, ms=7, label='tool DM test,\nHolm p < 0.05'), blank]
+leg2 = a2.legend(handles=H, ncol=5, frameon=False, fontsize=7.5, loc='upper center', bbox_to_anchor=(0.5, -0.30),
+                 handlelength=1.6, columnspacing=1.4, labelspacing=.4)
 a2.set_xticks(list(x)); a2.set_xticklabels([s[2:] for s in ALL], rotation=90)
 fig.tight_layout()
-fig.savefig('results/fig_monthly_skill.png', dpi=200)
-fig.savefig('results/fig_monthly_skill.pdf')
+fig.savefig('results/fig_monthly_skill.png', dpi=200, bbox_inches='tight', bbox_extra_artists=[leg1, leg2])
+fig.savefig('results/fig_monthly_skill.pdf', bbox_inches='tight', bbox_extra_artists=[leg1, leg2])
 print('saved')

@@ -21,10 +21,13 @@ Processing (fully deterministic):
      so a value stamped t only uses information available at t. A block needs
      >= 8 valid seconds, otherwise NaN.
   5. Clear-sky GHI: pvlib Ineichen-Perez with a CONSTANT Linke turbidity TL = 3.0,
-     network centroid (21.3122 N, -158.0838 E), altitude 10 m, evaluated at the
+     a single point near the network centroid (21.3122 N, -158.0838 E), altitude 10 m, evaluated at the
      block centre (t-5 s). The pvlib monthly climatology gives TL ~ 4.7 here, which
      under-estimates clear-sky GHI at this maritime site (median kt ~ 1.1);
      TL = 3.0 puts the median network kt at 1.02-1.05 for zenith 40-70 deg.
+     [hand-set approximation: the mean of the 17 NREL station coordinates in agent_task/data/stations.csv
+      is 21.31234 N, -158.08406 E, about 30 m away; using it changes clear-sky GHI by < 0.004 % on
+      September 2010 (zenith < 80 deg), using each station's own coordinates by < 0.1 %]
   6. kt = GHI / GHI_cs, clipped to [0, 2]. Rows with solar zenith >= 80 deg removed.
 """
 import argparse, io, zipfile
@@ -36,7 +39,7 @@ RAW_COLS = ['sec', 'year', 'doy', 'hhmm',
             'AP6', 'AP6_T', 'AP1', 'AP3', 'AP5', 'AP4', 'AP7', 'DH6', 'DH7', 'DH8']
 SENSORS = ['DH1', 'DH2', 'DH3', 'DH4', 'DH5', 'DH6', 'DH7', 'DH8', 'DH9', 'DH10',
            'DH11', 'AP1', 'AP3', 'AP4', 'AP5', 'AP6', 'AP7']
-LAT, LON, ALT, TZ = 21.3122, -158.0838, 10.0, 'Etc/GMT+10'   # HST
+LAT, LON, ALT, TZ = 21.3122, -158.0838, 10.0, 'Etc/GMT+10'   # HST; point near the network centroid, see note 5
 ZEN_MAX, MIN_VALID_S, AGG, LINKE = 80.0, 8, '10s', 3.0
 
 

@@ -59,6 +59,9 @@ python src/run_monthly_analysis.py   --runs agent_runs          # 18-month gener
 python src/run_ap3_ablation.py       --runs agent_runs          # AP3 removed from September 2010
 python src/run_sensor_ablation.py    --runs agent_runs --test private/test.csv   # leave-one-station-out
 python src/feature_gain_shares.py    --runs agent_runs          # LightGBM gain shares of the Claude Code runs
+python src/advection_diagnostics.py                             # availability of the cloud-advection forecast (Section 2.4)
+python src/monthly_margins.py                                   # monthly margins over the references (Section 3.4)
+python src/plot_monthly.py; python src/fig_methods.py           # Figures 5 and 7
 ```
 
 The default paths in the scripts (`D:/agent_runs`, `D:/private/test.csv`, `D:/agent_runs_logs`) are those of the

@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd, lightgbm as lgb
 
 ap = argparse.ArgumentParser(); ap.add_argument('--runs', default='D:/agent_runs'); a = ap.parse_args()
+STATIONS = [f'DH{i}' for i in range(1, 12)] + ['AP1', 'AP3', 'AP4', 'AP5', 'AP6', 'AP7']
 rows = []
 for r in ['claude_1', 'claude_2', 'claude_3']:
     imp = None
@@ -15,7 +16,11 @@ for r in ['claude_1', 'claude_2', 'claude_3']:
         b = lgb.Booster(model_file=str(Path(a.runs) / r / f))
         s = pd.Series(b.feature_importance('gain'), index=b.feature_name()); imp = s if imp is None else imp + s
     imp = imp / imp.sum()
+    adv = [c for c in imp.index if c.startswith(('up', 'adv'))]               # all advection / upwind features
+    # features that combine several stations (per-station advected values such as adv_DH2 excluded)
+    multi = [c for c in adv if not any(c.endswith('_' + s) for s in STATIONS)]
     rows.append(dict(run=r, AP3_specific=imp[[c for c in imp.index if 'AP3' in c]].sum(),
-                     multi_station_upwind=imp[[c for c in imp.index if c.startswith(('up', 'adv'))]].sum(),
+                     advection_all=imp[adv].sum(), multi_station=imp[multi].sum(),
+                     multi_station_names=' '.join(multi),
                      top_feature=imp.idxmax(), top_share=imp.max()))
-d = pd.DataFrame(rows); d.to_csv('results/feature_gain_shares.csv', index=False, float_format='%.4f'); print(d.round(3))
+d = pd.DataFrame(rows); d.to_csv('results/feature_gain_shares.csv', index=False, float_format='%.4f'); print(d.drop(columns='multi_station_names').round(3))
