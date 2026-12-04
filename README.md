@@ -1,8 +1,5 @@
-# Autonomous coding agents as forecasting engineers — code, delivered models and transcripts
-
-Companion repository of
-
-> Replicated Comparison of Claude Code and Codex on 60-s Solar Irradiance Nowcasting.* Submitted to *Forecasting* (MDPI), 2026.
+> *Autonomous Coding Agents as Forecasting Engineers: A Controlled, Replicated Comparison of Claude Code
+> and Codex on 60-s Solar Irradiance Nowcasting.* Submitted to *Forecasting* (MDPI), 2026.
 
 Two subscription coding agents, **Claude Code (Claude Opus 5.5)** and **Codex (GPT-6.2 Astra)**, were each run three
 times on the same one-page task (`agent_task/TASK.md`): build a 60-s-ahead nowcast of the clear-sky index at station
